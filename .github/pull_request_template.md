@@ -7,5 +7,6 @@ Closes # (if applicable).
 - [ ] I have checked the Deploy Preview link in the netlify bot's comment, and my changes look good
 - [ ] I tested my contribution locally, and it seems to work fine.
 - [ ] Code and workflow changes are sufficiently documented.
-- [ ] If new pages are added, maintainers are assigned for that document.
+- [ ] If new pages are added, maintainers (teams or roles, not individuals) are assigned for that document.
+- [ ] No personal contact details added: refer to roles, teams or functional mailboxes instead.
 - [ ] If the document falls under a controlled category, a controlled document banner is present.
