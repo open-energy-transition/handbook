@@ -30,6 +30,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check email addresses
+        run: |
+          set -euo pipefail
+          test -s .github/allowed-emails.txt || { echo "::error::.github/allowed-emails.txt is missing or empty"; exit 1; }
+          { git grep -nIoiE '[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}' -- . \
+              ':!.github/allowed-emails.txt' ':!package-lock.json' || [ $? -eq 1 ]; } \
+          | awk -F: '
+              FILENAME == ARGV[1] { if ($0 !~ /^(#|$)/) allowed[tolower($0)] = 1; next }
+              !(tolower($3) in allowed) && !(tolower($1 ":" $3) in allowed) {
+                print "::error file=" $1 ",line=" $2 "::Email address not allowed in the public handbook. Use a role, a team or an address from .github/allowed-emails.txt."
+                bad = 1
+              }
+              END { exit bad ? 1 : 0 }
+            ' .github/allowed-emails.txt -
 
       - name: "Generate release changelog"
         id: changelog
@@ -56,7 +73,7 @@ jobs:
         run: bash scripts/generate-table-json.sh
 
       - name: Fetch team JSON
-        run: bash scripts/sync-data.sh 
+        run: bash scripts/sync-data.sh
 
       - name: Build
         run: npm run build

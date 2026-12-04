@@ -1,0 +1,12 @@
+# Email addresses allowed in the public handbook (checked by the build, case-insensitive).
+# Add functional mailboxes or vendor support addresses only. A personal address needs a
+# legal or regulatory reason and is limited to one page, written as path:address.
+security@openenergytransition.org
+databreach@openenergytransition.org
+invoices@openenergytransition.org
+info@openenergytransition.org
+help@remote.com
+
+# Research ombudspersons, required by the regulation (Section 7(8))
+docs/Policies/SafeguardingGoodResearchPractice.mdx:will.usher@openenergytransition.org
+docs/Policies/SafeguardingGoodResearchPractice.mdx:measrainsey.meng@openenergytransition.org
