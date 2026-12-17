@@ -5,7 +5,7 @@ sidebar_label: "Editing the handbook"
 import MaintainerTag from "@site/src/components/MaintainerTag";
 import ControlledDocBanner from "@site/src/components/ControlledDocBanner";
 
-<MaintainerTag maintainerEmails={["fabrizio.finozzi@openenergytransition.org"]} />
+<MaintainerTag maintainerRoles={["Software Engineering"]} />
 
 # Editing the handbook
 
@@ -16,13 +16,15 @@ The handbook uses Docusaurus's documentation functionality as the foundation for
 - Every folder must contain an `index.mdx` file. This file will be rendered as the homepage for that section of the handbook.
 - Refer to this template for the index page: [Index Template](https://github.com/open-energy-transition/handbook/blob/main/templates/index-template-folder.mdx).
 - Although Docusaurus supports both `.md` and `.mdx` file extensions, we recommend using `.mdx` to maintain uniformity across the project.
-- Maintainer tags should be present on every page. We use email as a unique identifier. For example:
+- Maintainer tags should be present on every page. List the responsible team or role, not a person. For example:
 ```
 import MaintainerTag from "@site/src/components/MaintainerTag";
 import ControlledDocBanner from "@site/src/components/ControlledDocBanner";
 
-<MaintainerTag maintainerEmails={["name.lastname@openenergytransition.org"]} />
+<MaintainerTag maintainerRoles={["People & Culture"]} />
 ```
+- The handbook is public. Refer to roles and teams (e.g. "our Head of People", "the Finance Team") or functional mailboxes (e.g. security@openenergytransition.org), not to individual people or personal email addresses. Named administrators, access lists and other internal details belong in internal documentation.
+- Exceptions are limited to what a legal or regulatory requirement needs (e.g. the research ombudspersons), legitimate attribution (authors, speakers, credits) and the public team page. Every email address must be listed in `.github/allowed-emails.txt`; the build checks this, and changes to that file need code owner approval.
 - All pages must include the following metadata:
 ```
 sidebar_label: "Contribution Guide"
