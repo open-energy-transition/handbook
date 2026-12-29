@@ -1,0 +1,117 @@
+name: Build and Deploy to Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - '**'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check email addresses
+        run: |
+          set -euo pipefail
+          test -s .github/allowed-emails.txt || { echo "::error::.github/allowed-emails.txt is missing or empty"; exit 1; }
+          { git grep -nIoiE '[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}' -- . \
+              ':!.github/allowed-emails.txt' ':!package-lock.json' || [ $? -eq 1 ]; } \
+          | awk -F: '
+              FILENAME == ARGV[1] { if ($0 !~ /^(#|$)/) allowed[tolower($0)] = 1; next }
+              !(tolower($3) in allowed) && !(tolower($1 ":" $3) in allowed) {
+                print "::error file=" $1 ",line=" $2 "::Email address not allowed in the public handbook. Use a role, a team or an address from .github/allowed-emails.txt."
+                bad = 1
+              }
+              END { exit bad ? 1 : 0 }
+            ' .github/allowed-emails.txt -
+
+      - name: "Generate release changelog"
+        id: changelog
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: heinrichreimer/action-github-changelog-generator@v2.3
+        with:
+          repo: open-energy-transition/handbook
+          token: ${{ github.token }}
+
+      - name: update change log mdx
+        if: github.event_name != 'pull_request' && steps.changelog.outcome == 'success'
+        run: bash scripts/sync-changelog.sh
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate JSON of file structure
+        run: bash scripts/generate-table-json.sh
+
+      - name: Fetch team JSON
+        run: bash scripts/sync-data.sh
+
+      - name: Build
+        run: npm run build
+
+      - name: Show build size
+        run: du -sh build
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./build
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

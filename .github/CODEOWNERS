@@ -1,0 +1,11 @@
+# Policies and security pages are controlled documents: changes need approval from a code owner.
+# Enforced on main by the branch rule "Require review from Code Owners".
+/docs/Policies/          @stefan-oet @siddharth-krishna
+/docs/Security/          @stefan-oet @siddharth-krishna
+
+# Privacy controls: email allowlist and CI check (and this file), team data sync,
+# components and site config. package*.json is left out on purpose (mostly Dependabot).
+/.github/                      @stefan-oet @siddharth-krishna @finozzifa @KristijanFaust-OET
+/scripts/                      @stefan-oet @siddharth-krishna @finozzifa @KristijanFaust-OET
+/src/                          @stefan-oet @siddharth-krishna @finozzifa @KristijanFaust-OET
+/docusaurus.config.js          @stefan-oet @siddharth-krishna @finozzifa @KristijanFaust-OET

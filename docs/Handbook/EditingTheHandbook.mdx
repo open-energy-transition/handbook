@@ -1,0 +1,144 @@
+---
+sidebar_label: "Editing the handbook"
+---
+
+import MaintainerTag from "@site/src/components/MaintainerTag";
+import ControlledDocBanner from "@site/src/components/ControlledDocBanner";
+
+<MaintainerTag maintainerRoles={["Software Engineering"]} maintainers={["finozzifa"]} />
+
+# Editing the handbook
+
+## Introduction
+
+The handbook uses Docusaurus's documentation functionality as the foundation for its folder and content structure. You can learn more about Docusaurus at [Docusaurus Docs](https://docusaurus.io/docs).
+
+- Every folder must contain an `index.mdx` file. This file will be rendered as the homepage for that section of the handbook.
+- Refer to this template for the index page: [Index Template](https://github.com/open-energy-transition/handbook/blob/main/templates/index-template-folder.mdx).
+- Although Docusaurus supports both `.md` and `.mdx` file extensions, we recommend using `.mdx` to maintain uniformity across the project.
+- Maintainer tags should be present on every page. List the responsible team and the GitHub handle of the page owner. For example:
+```
+import MaintainerTag from "@site/src/components/MaintainerTag";
+import ControlledDocBanner from "@site/src/components/ControlledDocBanner";
+
+<MaintainerTag maintainerRoles={["Software Engineering"]} maintainers={["github-handle"]} />
+```
+- New page owners are added once to `src/components/MaintainerTag/people.js` (GitHub handle and name, no email address). When someone leaves OET, remove their line there and replace their handle in `docs/` with the new page owner's. The build stops on pages with a handle that is not in that file.
+- The handbook is public. Refer to roles and teams (e.g. "our Head of People", "the Finance Team") or functional mailboxes (e.g. security@openenergytransition.org), not to individual people or personal email addresses. Named administrators, access lists and other internal details belong in internal documentation.
+- Exceptions are limited to the page owner in the maintainer tag, what a legal or regulatory requirement needs (e.g. the research ombudspersons), legitimate attribution (authors, speakers, credits) and the public team page. Every email address must be listed in `.github/allowed-emails.txt`; the build checks this, and changes to that file need code owner approval.
+- All pages must include the following metadata:
+```
+sidebar_label: "Contribution Guide"
+```
+- The sidebar position is determined by the parent folder's index page. It should be a single digit for index pages and two digits for other pages in the same directory.
+- `sidebar_label` is the name that will appear in the sidebar and other navigation elements. It is best practice to keep it the same as the main heading on the page.
+- For best practices, folders should be named using camelCase. For example, the folder for this page should be named `ContributionGuide.mdx`.
+- Documents that fall under the controlled category should have the [Controlled Document Banner](ControlledDocument) present.
+- For implementing navigation, refer to [Docusaurus Navigation](https://docusaurus.io/docs/markdown-features/links).
+- Here is also a link to the template for non-index pages: [Page Template](https://github.com/open-energy-transition/handbook/blob/main/templates/page-template.mdx).
+
+## Editing the handbook locally
+
+There are two possibilities to modify the Open Energy Transition (OET) Handbook. This section covers how to modify it locally. The [README](https://github.com/open-energy-transition/handbook/blob/main/README.md) details how to install and fetch locally the necessary dependencies, generate the JSON for the handbook structure and run a local development server.
+
+### Open Energy Transition (internal) contributors
+If you belong to the Open Energy Transition team, you can contribute by following these steps:
+- Clone the repository.
+- Create a new branch for your feature or bug fix.
+- Make your changes and commit them.
+- Push your changes to your branch.
+- Open a pull request.
+
+### External contributors
+Open Energy Transition welcomes contributions also from the wider community. If you are external to Open Energy Transition, you can contribute as detailed below:
+- Fork the repository.
+- Create a new branch for your feature or bug fix.
+- Make your changes and commit them.
+- Push your changes to your branch.
+- Open a pull request to the upstream repository.
+
+## Editing the handbook with the Web IDE
+
+There are two possibilities to modify the Open Energy Transition (OET) Handbook. This section covers how to modify it by means of the Web IDE.
+
+### Editing existing pages
+
+#### Navigate to the handbook website
+
+Navigate to the [handbook website](https://open-energy-transition.github.io/handbook/) and search for the page you would like to contribute to. In this example, the modifications are applied to the [About the Handbook](/docs/Handbook/AboutTheHandbook.mdx) page.
+
+![img from static](/img/navigate_website.png)
+
+#### Edit this page
+
+Navigate to the bottom of the page and click on **Edit this page**.
+
+![img from static](/img/edit_page.png)
+
+#### Start the edit
+
+Click on **Edit this page**.
+
+![img from static](/img/page_edit.png)
+
+#### Commit the changes
+
+Modify the page and then click on **Commit changes...**. The **Propose changes** window opens. Add a _Commit message_ and an _Extended description_. Choose a branch name (if possible following the [naming convention](/docs/Engineering/GitGoodPractices.mdx)). Click then on **Propose changes**.
+
+![img from static](/img/commit_changes.png)
+
+#### Open a pull request
+
+Insert a title under **Add a title**, that briefly summarises the proposed changes. Insert a description under **Add a description** and finally click on **Create pull request**.
+
+![img from static](/img/pull_request.png)
+
+### Adding a new page
+
+#### Navigate to the Handbook repository on Github
+
+Navigate to the [handbook website](https://open-energy-transition.github.io/handbook/) and click on _Github_.
+
+![img from static](/img/navigate_website_to_github.png)
+
+#### Create a new branch
+
+Click on the branches.
+
+![img from static](/img/click_on_branches.png)
+
+Click then on _New Branch_, give an appropriate name to the branch and click on _Create new branch_.
+
+![img from static](/img/create_a_new_branch.png)
+
+#### Open the Web IDE
+
+To open the Web IDE, copy the name of the branch you just created and paste it in the following url
+
+`https://github.dev/open-energy-transition/handbook/tree/<branch-name>`
+
+Place the url in your browser and navigate to the Web IDE. To create a new handbook page, select the folder _docs_ in the _EXPLORER_ and then click on the left button. To add a new folder, click instead on the button on the right.
+
+![img from static](/img/web_ide.png)
+
+#### Commit the changes
+
+Click on the _Source Control_ button. Add a commit message and click on _Commit & Push_.
+
+![img from static](/img/web_ide_commit.png)
+
+#### Open a pull request
+
+Click on _Create pull request_.
+
+![img from static](/img/raise_PR_web_ide.png)
+
+Insert a pull request title and click on _Create_.
+
+![img from static](/img/raise_PR_web_ide_2.png)
+
+## What to do when raising a pull request
+
+Once you have submitted your pull request, please ensure that you complete the following steps:
+- Make sure to tick all the checkboxes in the pull request checklist. The checklist is automatically added to the pull request description. This helps us maintain consistency and ensures that all necessary information is provided.
+- Check in particular the Netlify preview. This is important to ensure that your changes render correctly and function as expected.
