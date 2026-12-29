@@ -1,62 +1,81 @@
-import React from "react";
+import React, { useState } from "react";
+import clsx from "clsx";
+import Link from "@docusaurus/Link";
 
 import data from "../../../output.json";
+import BusinessDevelopmentIcon from "./icons/briefcase.svg";
+import CompanyIcon from "./icons/business.svg";
+import EngineeringIcon from "./icons/code-slash.svg";
+import FinanceIcon from "./icons/wallet.svg";
+import HandbookIcon from "./icons/book.svg";
+import MarketingIcon from "./icons/megaphone.svg";
+import PeopleIcon from "./icons/people.svg";
+import PoliciesIcon from "./icons/document-text.svg";
+import ProcessesIcon from "./icons/git-compare.svg";
+import ProductIcon from "./icons/cube.svg";
+import SecurityIcon from "./icons/shield-checkmark.svg";
+import FolderIcon from "./icons/folder.svg";
 import styles from "./styles.module.css";
-import Link from "@docusaurus/Link";
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 
-const DocsTable = () => {
-  return (
-    <div class={styles.container}>
-      {Object.keys(data).map((key) => (
-        <div class={styles.component}>
-          <PageLinkTable key={key} title={key} items={data[key]} />
-        </div>
-      ))}
-    </div>
-  );
+// Also the display order, chosen so the columns end at about the same height.
+const icons = {
+  Company: CompanyIcon,
+  Engineering: EngineeringIcon,
+  People: PeopleIcon,
+  Handbook: HandbookIcon,
+  Processes: ProcessesIcon,
+  Policies: PoliciesIcon,
+  BusinessDevelopment: BusinessDevelopmentIcon,
+  Product: ProductIcon,
+  Marketing: MarketingIcon,
+  Finance: FinanceIcon,
+  Security: SecurityIcon,
 };
 
-function camelCaseToNormalText(camelCase) {
-  let spacedText = camelCase.replace(/([A-Z])/g, " $1").trim();
+// New folders appear at the end until they get an icon here.
+const folders = [...new Set([...Object.keys(icons), ...Object.keys(data)])];
 
-  let normalText = spacedText
-    .toLowerCase()
-    .replace(/(^|\s)(\S)/g, function (match) {
-      return match.toUpperCase();
-    });
+const toTitle = (folder) => folder.replace(/([a-z])([A-Z])/g, "$1 $2");
 
-  return normalText;
+function Category({ folder, pages }) {
+  const [open, setOpen] = useState(false); // only matters on phones
+  const Icon = icons[folder] ?? FolderIcon;
+  const title = toTitle(folder);
+  return (
+    <section className={clsx(styles.box, open && styles.open)}>
+      <div className={styles.head}>
+        <Icon className={styles.icon} aria-hidden="true" />
+        <h2>
+          <Link to={`/docs/${folder}`}>{title}</Link>
+        </h2>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-label={`${title} pages`}
+          onClick={() => setOpen(!open)}
+        />
+      </div>
+      <ul>
+        {pages.map(({ link, nice_name }) => (
+          <li key={link}>
+            <Link to={`/docs/${folder}/${link}`}>{nice_name}</Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
-const PageLinkTable = ({ key, title, items }) => {
-  const { siteConfig } = useDocusaurusContext();
-  const docsBasePath = siteConfig.presets[0].at(1).docs.routeBasePath;
-  const pageLink = `${docsBasePath}/${title}`;
+export default function DocsTable() {
   return (
-    <div className={styles.table_container}>
-      <table className={styles.my_table} key={key}>
-        <thead>
-          <tr>
-            <th className={styles.column_width}>
-              <Link to={pageLink}>{camelCaseToNormalText(title)}</Link>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((item, index) => (
-            <tr key={index}>
-              <td className={styles.column_width}>
-                <Link to={`${pageLink}/${item.link}`}>
-                  {item.nice_name}
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className={styles.grid}>
+      {folders.map(
+        (folder) =>
+          data[folder] && (
+            <Category key={folder} folder={folder} pages={data[folder]} />
+          ),
+      )}
     </div>
   );
-};
-
-export default DocsTable;
+}

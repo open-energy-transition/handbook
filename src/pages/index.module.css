@@ -1,44 +1,126 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
+.hero {
   position: relative;
   overflow: hidden;
+  padding: 3rem 0;
+  color: #fff;
+  background: #e31937;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 max(4rem, calc(50% - 38rem)) 0 auto;
+  width: 260px;
+  background: url("/img/OET_White.svg") center / contain no-repeat;
+}
+
+.intro {
+  max-width: calc(100% - 400px);
+}
+
+.intro h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 32rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary,
+.secondary {
+  padding: 0.7rem 1.25rem;
+  border: 2px solid #fff;
+  font-weight: 700;
+}
+
+.primary,
+.secondary:hover {
+  color: #e31937;
+  background: #fff;
+}
+
+.secondary,
+.primary:hover {
+  color: #fff;
+  background: #e31937;
+}
+
+.primary:hover,
+.secondary:hover {
+  text-decoration: none;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 3px solid #1c1c1c;
+  outline-offset: 2px;
+}
+
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 1.5rem 0 3rem;
+}
+
+.team h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.team img {
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+}
+
+/* The navbar logo is enough on small screens. */
+@media (max-width: 996px) {
+  .hero {
+    padding: 2.5rem 0;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .intro {
+    max-width: none;
   }
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+@media (max-width: 576px) {
+  .hero {
+    padding: 2rem 0;
+  }
 
-.centered_text {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 65vh;
-    font-family: "Poppins", sans-serif;
-    font-size: 3.4vw;
-    font-weight: 600;
-    line-height: 56px;
+  .intro p {
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .team img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .actions a {
+    flex: 1 1 100%;
     text-align: center;
-    color: white;
-    background: linear-gradient(90deg, rgba(232,72,93,1) 20%, rgba(239,127,140,1) 45%, rgba(135,160,143,1) 80%);
-    margin-bottom: 3vh;
-}
-
-.subcontainer{
-  margin: 8vw;
-  margin-top: 4vh;
-  margin-bottom: 0;
+  }
 }
