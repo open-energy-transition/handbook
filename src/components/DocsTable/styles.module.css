@@ -1,38 +1,109 @@
+/* Columns, not a grid: 2 to 18 pages per box would leave large gaps in rows. */
+.grid {
+  columns: 4 15rem;
+  column-gap: 1rem;
+  padding: 2rem 0 1rem;
+}
 
-.container {
+.box {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+}
+
+.head {
+  position: relative;
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: 0.7vw;
-  flex-wrap: wrap;
-  font-size: 3vw;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.component {
-  margin: 1%;
-  border-radius: 5px;
-  margin-bottom: 2%;
+.icon {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.75rem;
+  color: #fff;
+  background: #e31937;
 }
 
-.table_container{
-  height: 100%;
-  border: 1px solid gray;
+.head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
-.my_table {
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-size: 1.3vw;
+.head h2 a {
+  color: var(--ifm-font-color-base);
 }
 
-.column_width{
-  width: 18vw;
-  font-size: 1.2vw;
+.toggle {
+  display: none;
 }
 
-@media screen and (max-width: 767px) {
-.column_width{
-  width: 40vw;
-  font-size: 2vw;
+.box ul {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  list-style: none;
 }
+
+.box li a {
+  display: block;
+  padding: 0.2rem 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
+}
+
+.head h2 a:hover,
+.box li a:hover {
+  color: var(--ifm-color-primary);
+}
+
+/* On phones each box is a row that opens its list of pages. */
+@media (max-width: 576px) {
+  .grid {
+    padding-top: 1rem;
+  }
+
+  .box {
+    margin-bottom: 0.5rem;
+  }
+
+  /* The button covers the whole row, not just the arrow. */
+  .toggle {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 0.45rem);
+    right: 1.25rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid var(--ifm-color-primary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .open .toggle::after {
+    top: calc(50% - 0.15rem);
+    transform: rotate(225deg);
+  }
+
+  .box:not(.open) ul {
+    display: none;
+  }
+
+  .box li a {
+    padding: 0.7rem 0;
+    font-size: 1rem;
+  }
 }

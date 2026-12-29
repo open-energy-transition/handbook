@@ -55,11 +55,13 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       image: "img/oet-no-text-logo.svg",
+      colorMode: { respectPrefersColorScheme: true },
       navbar: {
         title: "Handbook",
         logo: {
           alt: "oet-handbook Logo",
           src: "img/oet-no-text-logo.svg",
+          srcDark: "img/OET_White.svg",
         },
         items: [
           { to: "/docs", label: "Home", position: "left" },
@@ -78,58 +80,13 @@ const config = {
       footer: {
         style: "dark",
         links: [
+          { label: "Handbook", to: "/docs" },
+          { label: "Website", href: "https://openenergytransition.org/" },
           {
-            title: "Home",
-            items: [
-              {
-                label: "Handbook",
-                to: "/docs",
-              },
-            ],
+            label: "GitHub",
+            href: "https://github.com/open-energy-transition/handbook",
           },
-          {
-            title: "Community",
-            items: [
-              // {
-              //   label: "Stack Overflow",
-              //   href: "https://stackoverflow.com/questions/tagged/docusaurus",
-              // },
-              {
-                label: "Discord",
-                href: "https://discord.gg/HY4DpT2x",
-              },
-              // {
-              //   label: "Twitter",
-              //   href: "https://twitter.com/docusaurus",
-              // },
-            ],
-          },
-          {
-            title: "Website",
-            items: [
-              // {
-              //   label: "Blog",
-              //   to: "/blog",
-              // },
-              {
-                label: "Website",
-                href: "https://openenergytransition.org/",
-              },
-            ],
-          },
-          {
-            title: "More",
-            items: [
-              // {
-              //   label: "Blog",
-              //   to: "/blog",
-              // },
-              {
-                label: "GitHub",
-                href: "https://github.com/open-energy-transition/handbook",
-              },
-            ],
-          },
+          { label: "Discord", href: "https://discord.gg/HY4DpT2x" },
         ],
         copyright: `© Copyright ${new Date().getFullYear()} Handbook, Open Energy Transition. Built with Docusaurus.`,
       },
